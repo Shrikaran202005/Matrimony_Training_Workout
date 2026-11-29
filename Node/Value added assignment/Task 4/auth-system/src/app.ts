@@ -7,7 +7,16 @@ import { errorHandler } from './middleware/error-handler';
 
 const app = express();
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        'script-src-attr': ["'unsafe-inline'"]
+      }
+    }
+  })
+);
 app.use(cors());
 app.use(express.json());
 
@@ -16,7 +25,6 @@ app.use(express.static(path.join(__dirname, '../public')));
 
 // Routes
 app.use('/auth', authRouter);
-
 app.get('/health', (req, res) => {
   res.json({ status: 'OK' });
 });

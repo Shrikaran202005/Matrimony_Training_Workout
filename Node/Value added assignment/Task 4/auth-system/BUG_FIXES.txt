@@ -1,0 +1,73 @@
+BUG FIXES REPORT - USER AUTHENTICATION SYSTEM (AI CODE REVIEW)
+Target File: src/services/auth.service.ts
+
+SUMMARY OF ALL 8 BUGS & HOW THEY WERE FIXED
+
+BUG 1: Password Stored in Plain Text
+- Location: AuthService.register()
+- Issue: The raw `password` string was assigned directly to `user.passwordHash`,
+  exposing user passwords in plain text.
+- Fix: Hashed the password using `bcrypt.hashSync(password, 10)` before saving
+  it to `passwordHash`.
+
+BUG 2: Hardcoded JWT Secret
+- Location: AuthService.login()
+- Issue: `jwt.sign()` used a hardcoded string (`'mysecret'`) instead of reading
+  the secret key from environment variables.
+- Fix: Replaced `'mysecret'` with `config.jwtSecret` loaded from `.env` via
+  `src/config/config.ts`.
+
+BUG 3: Password Comparison Result Not Checked
+- Location: AuthService.login()
+- Issue: `bcrypt.compareSync(password, user.passwordHash)` was called, but the
+  boolean return value (`isValid`) was never checked—allowing anyone to log in
+  with any password.
+- Fix: Added an `if (!isValid)` guard immediately after `bcrypt.compareSync()`
+  to return `{ success: false, error: 'Invalid credentials' }` when the password
+  does not match.
+
+BUG 4: JWT Token Had Infinite Expiration
+- Location: AuthService.login()
+- Issue: `jwt.sign()` was called without an `expiresIn` option, generating
+  tokens that never expire.
+- Fix: Passed `{ expiresIn: config.jwtExpire as jwt.SignOptions['expiresIn'] }`
+  (set to `24h` in `.env`) as the third argument to `jwt.sign()`.
+
+BUG 5: Login Response Included `passwordHash`
+- Location: AuthService.login()
+- Issue: The full `user` object (including `passwordHash`) was returned in the
+  login response payload.
+- Fix: Destructured `passwordHash` out of `user` (`const { passwordHash: _, ...safeUser } = user`)
+  and returned only `safeUser` (`id`, `email`, `createdAt`).
+
+BUG 6: No Error Returned on Duplicate Email Registration
+- Location: AuthService.register()
+- Issue: `this.users.find(u => u.email === email)` detected an existing user
+  but had an empty `if` block, allowing execution to continue and register
+  duplicate accounts.
+- Fix: Returned `{ success: false, error: 'User already exists' }` inside the
+  duplicate-check block to halt registration immediately.
+
+BUG 7: Missing Email Format Validation
+- Location: AuthService.register()
+- Issue: Email addresses were not validated against a proper email pattern
+  before creating an account (and validation was misplaced in `verifyToken()`).
+- Fix: Added an email regex check (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) at the start
+  of `register()`, returning `{ success: false, error: 'Invalid email format' }`
+  for malformed emails.
+
+BUG 8: Using `jwt.decode()` Instead of `jwt.verify()`
+- Location: AuthService.verifyToken()
+- Issue: `jwt.decode(token)` only parses the token payload without verifying the
+  cryptographic signature or expiration timestamp, accepting forged or expired
+  tokens as valid.
+- Fix: Replaced `jwt.decode(token)` with `jwt.verify(token, config.jwtSecret)`
+  inside a `try/catch` block so tampered or expired tokens return `{ valid: false }`.
+
+--------------------------------------------------------------------------------
+ADDITIONAL STARTUP & FRONTEND FIXES
+--------------------------------------------------------------------------------
+- Fixed escaped template-literal backticks in `src/server.ts` and `public/script.js`.
+- Resolved Helmet CSP `script-src-attr 'none'` blocking inline button handlers
+  in by updated `src/app.ts` to configure `helmet()` with `scriptSrcAttr: ["'unsafe-inline'"]`
+  when keeping inline `onclick` attributes in `public/index.html`.
