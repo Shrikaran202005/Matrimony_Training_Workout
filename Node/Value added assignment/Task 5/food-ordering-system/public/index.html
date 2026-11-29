@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Food Ordering System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Online Food Ordering System</span>
+            <span class="badge bg-success">API Connected</span>
+        </div>
+    </nav>
+
+    <main class="container pb-5">
+        <!-- Status Alert -->
+        <div id="statusAlert" class="alert d-none" role="alert"></div>
+
+        <div class="row g-4">
+            <!-- Left Column: Menu -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0">
+                    <div
+                        class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h5 class="mb-0 fw-semibold">Menu Items</h5>
+                        <div class="d-flex gap-2">
+                            <select id="categoryFilter" class="form-select form-select-sm"
+                                aria-label="Filter by category">
+                                <option value="">All Categories</option>
+                                <option value="veg">Veg</option>
+                                <option value="non-veg">Non-Veg</option>
+                                <option value="beverages">Beverages</option>
+                            </select>
+                            <button type="button" id="loadMenuBtn" class="btn btn-outline-primary btn-sm">
+                                Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="menuList" class="row g-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Place Order & Active Orders -->
+            <div class="col-lg-5">
+                <!-- Place Order Card -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-semibold">Place an Order</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="orderForm" class="row g-3">
+                            <div class="col-sm-7">
+                                <label for="itemIdInput" class="form-label small text-muted mb-1">Item ID</label>
+                                <input type="text" id="itemIdInput" class="form-control" placeholder="e.g. F101"
+                                    required />
+                            </div>
+                            <div class="col-sm-5">
+                                <label for="qtyInput" class="form-label small text-muted mb-1">Quantity</label>
+                                <input type="number" id="qtyInput" class="form-control" min="1" value="1" required />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100">Place Order</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Orders List Card -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Orders</h5>
+                        <button type="button" id="refreshOrdersBtn" class="btn btn-outline-secondary btn-sm">
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="ordersList" class="list-group list-group-flush"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const statusAlert = document.getElementById('statusAlert');
+
+        function showStatus(message, type = 'success') {
+            statusAlert.textContent = message;
+            statusAlert.className = `alert alert-${type}`;
+            setTimeout(() => {
+                statusAlert.classList.add('d-none');
+            }, 4000);
+        }
+
+        function getCategoryBadge(category) {
+            const cat = String(category || '').toLowerCase();
+            if (cat === 'veg') return '<span class="badge text-bg-success">Veg</span>';
+            if (cat === 'non-veg') return '<span class="badge text-bg-danger">Non-Veg</span>';
+            if (cat === 'beverages') return '<span class="badge text-bg-info">Beverages</span>';
+            return `<span class="badge text-bg-secondary">${category}</span>`;
+        }
+
+        function selectItem(itemId) {
+            document.getElementById('itemIdInput').value = itemId;
+            document.getElementById('qtyInput').focus();
+        }
+
+        async function loadMenu() {
+            try {
+                const category = document.getElementById('categoryFilter').value;
+                const url = category ? `/menu?category=${encodeURIComponent(category)}` : '/menu';
+                const res = await fetch(url);
+                const items = await res.json();
+
+                const container = document.getElementById('menuList');
+                if (!Array.isArray(items) || items.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-muted small">No menu items found.</div>';
+                    return;
+                }
+
+                container.innerHTML = items
+                    .map(
+                        (item) => `
+              <div class="col-md-6">
+                <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between bg-white">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                      <h6 class="fw-semibold mb-0">${item.name}</h6>
+                      <span class="badge text-bg-light border">${item.id}</span>
+                    </div>
+                    <div class="mb-3">${getCategoryBadge(item.category)}</div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <span class="fw-bold">₹${item.price}</span>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      onclick="selectItem('${item.id}')"
+                    >
+                      Select
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `
+                    )
+                    .join('');
+            } catch {
+                showStatus('Failed to load menu items.', 'danger');
+            }
+        }
+
+        async function loadOrders() {
+            try {
+                const res = await fetch('/orders');
+                const orders = await res.json();
+                const container = document.getElementById('ordersList');
+
+                if (!Array.isArray(orders) || orders.length === 0) {
+                    container.innerHTML = '<div class="p-3 text-muted small">No orders placed yet.</div>';
+                    return;
+                }
+
+                container.innerHTML = orders
+                    .map(
+                        (o) => `
+              <div class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                <div>
+                  <div class="fw-semibold small text-truncate" style="max-width: 220px;" title="${o.orderId}">
+                    #${o.orderId}
+                  </div>
+                  <div class="small text-muted">
+                    Item: <strong>${o.itemId}</strong> • Qty: <strong>${o.quantity}</strong> •
+                    Total: <strong class="text-dark">₹${o.totalPrice}</strong>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  onclick="deleteOrder('${o.orderId}')"
+                >
+                  Cancel
+                </button>
+              </div>
+            `
+                    )
+                    .join('');
+            } catch {
+                showStatus('Failed to load orders.', 'danger');
+            }
+        }
+
+        async function deleteOrder(id) {
+            try {
+                const res = await fetch(`/orders/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                if (!res.ok) {
+                    showStatus('Unable to cancel order.', 'danger');
+                    return;
+                }
+                showStatus(`Order ${id} cancelled.`, 'warning');
+                loadOrders();
+            } catch {
+                showStatus('Error cancelling order.', 'danger');
+            }
+        }
+
+        document.getElementById('loadMenuBtn').addEventListener('click', loadMenu);
+        document.getElementById('categoryFilter').addEventListener('change', loadMenu);
+        document.getElementById('refreshOrdersBtn').addEventListener('click', loadOrders);
+
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const itemId = document.getElementById('itemIdInput').value.trim();
+            const quantity = Number(document.getElementById('qtyInput').value);
+
+            try {
+                const res = await fetch('/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ itemId, quantity })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showStatus(data.error || 'Could not place order.', 'danger');
+                    return;
+                }
+
+                showStatus(`Order placed (${data.orderId}) — Total: ₹${data.totalPrice}`, 'success');
+                document.getElementById('orderForm').reset();
+                document.getElementById('qtyInput').value = 1;
+                loadOrders();
+            } catch {
+                showStatus('Network error while placing order.', 'danger');
+            }
+        });
+
+        loadMenu();
+        loadOrders();
+    </script>
+</body>
+
+</html>

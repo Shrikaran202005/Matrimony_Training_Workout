@@ -1,0 +1,26 @@
+[
+  {
+    "id": "F101",
+    "name": "Paneer Butter Masala",
+    "category": "veg",
+    "price": 220
+  },
+  {
+    "id": "F102",
+    "name": "Masala Dosa",
+    "category": "veg",
+    "price": 90
+  },
+  {
+    "id": "F103",
+    "name": "Chicken Biryani",
+    "category": "non-veg",
+    "price": 260
+  },
+  {
+    "id": "F104",
+    "name": "Cold Coffee",
+    "category": "beverages",
+    "price": 110
+  }
+]

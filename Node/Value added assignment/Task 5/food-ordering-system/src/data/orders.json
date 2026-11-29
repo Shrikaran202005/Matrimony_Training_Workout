@@ -1,0 +1,14 @@
+[
+  {
+    "orderId": "bdd67b76-12bf-4d07-bb91-b46dadba6298",
+    "itemId": "F104",
+    "quantity": 100,
+    "totalPrice": 11000
+  },
+  {
+    "orderId": "08d9dc33-ce29-46dc-8291-38188d651003",
+    "itemId": "F102",
+    "quantity": 1,
+    "totalPrice": 90
+  }
+]
