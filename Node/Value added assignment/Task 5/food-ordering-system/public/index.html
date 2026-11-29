@@ -28,18 +28,13 @@
                     <div
                         class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <h5 class="mb-0 fw-semibold">Menu Items</h5>
-                        <div class="d-flex gap-2">
-                            <select id="categoryFilter" class="form-select form-select-sm"
-                                aria-label="Filter by category">
-                                <option value="">All Categories</option>
-                                <option value="veg">Veg</option>
-                                <option value="non-veg">Non-Veg</option>
-                                <option value="beverages">Beverages</option>
-                            </select>
-                            <button type="button" id="loadMenuBtn" class="btn btn-outline-primary btn-sm">
-                                Filter
-                            </button>
-                        </div>
+                        <select id="categoryFilter" class="form-select form-select-sm w-auto"
+                            aria-label="Filter by category">
+                            <option value="">All Categories</option>
+                            <option value="veg">Veg</option>
+                            <option value="non-veg">Non-Veg</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
                     </div>
                     <div class="card-body">
                         <div id="menuList" class="row g-3"></div>
@@ -211,7 +206,6 @@
             }
         }
 
-        document.getElementById('loadMenuBtn').addEventListener('click', loadMenu);
         document.getElementById('categoryFilter').addEventListener('change', loadMenu);
         document.getElementById('refreshOrdersBtn').addEventListener('click', loadOrders);
 
