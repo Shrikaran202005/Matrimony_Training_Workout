@@ -60,6 +60,15 @@ export const routes: Routes = [
         (m) => m.LiveDriverTracker,
       ),
   },
+  {
+    path: 'ride-status-board',
+
+
+    loadComponent: () =>
+      import('./features/tracking/components/ride-status-board/ride-status-board').then(
+        (m) => m.RideStatusBoard,
+      ),
+  },
 
 ];
 
