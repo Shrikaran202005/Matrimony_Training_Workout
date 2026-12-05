@@ -51,6 +51,15 @@ export const routes: Routes = [
     path: 'driver-api',
     component: DriverApiDemo,
   },
+  {
+    path: 'live-tracking',
+
+
+    loadComponent: () =>
+      import('./features/tracking/components/live-driver-tracker/live-driver-tracker').then(
+        (m) => m.LiveDriverTracker,
+      ),
+  },
 
 ];
 
