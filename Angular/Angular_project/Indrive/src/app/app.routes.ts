@@ -69,6 +69,16 @@ export const routes: Routes = [
         (m) => m.RideStatusBoard,
       ),
   },
+   {
+    path: 'nearby-driver-count',
+
+
+    loadComponent: () =>
+      import('./features/tracking/components/nearby-driver-counter/nearby-driver-counter').then(
+        (m) => m.NearbyDriverCounter,
+      ),
+  },
+
 
 ];
 
