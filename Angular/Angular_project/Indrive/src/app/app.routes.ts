@@ -4,6 +4,8 @@ import { Home } from './features/home/pages/home/home';
 import { RideHistory } from './features/rides/components/ride-history/ride-history';
 import { RideHistoryDetailsPage } from './features/rides/pages/ride-history-details-page/ride-history-details-page';
 import { DriverApiDemo } from './features/drivers/components/driver-api-demo/driver-api-demo';
+import { cityAccessGuard } from './core/guards/city-access-guard';
+import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
 // import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
 // import { ServiceDashboard } from './features/dashboard/components/service-dashboard/service-dashboard';
 
@@ -25,12 +27,16 @@ export const routes: Routes = [
     path: 'rides',
     component: RideSelection,
   },
-
-
   {
     path: 'drivers',
-    loadComponent: () => import('./features/rides/components/nearby-drivers/nearby-drivers').then(m => m.NearbyDrivers),
+    component: NearbyDrivers,
+    canActivate: [cityAccessGuard],
   },
+  
+  // {
+  //   path: 'drivers',
+  //   loadComponent: () => import('./features/rides/components/nearby-drivers/nearby-drivers').then(m => m.NearbyDrivers),
+  // },
 
   {
     path:'service-dashboard',

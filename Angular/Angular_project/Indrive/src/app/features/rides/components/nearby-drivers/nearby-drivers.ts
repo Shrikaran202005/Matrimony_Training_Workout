@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component,Signal } from '@angular/core';
 import { SurgeHighlight } from '../../../shared/directives/surge-highlight';
+import { CityState } from '../../../../shared/services/city-state';
 @Component({
   selector: 'app-nearby-drivers',
   imports: [SurgeHighlight],
@@ -62,5 +63,9 @@ export class NearbyDrivers {
       isOnline: false,
     },
   ];
+   cityState: Signal<string>  ; //shared signal variable
+    constructor(private cs: CityState) {
+      this.cityState = cs.selectedCity;
+    }
 
 }

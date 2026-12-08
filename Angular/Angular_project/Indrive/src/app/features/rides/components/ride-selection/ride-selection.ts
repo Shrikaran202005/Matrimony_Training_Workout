@@ -11,7 +11,7 @@ import { CityState } from '../../../../shared/services/city-state';
 export class RideSelection {
   userSelectedRide = '';
   cityState: string = ''; //shared signal variable
- constructor(private cs: CityState) {
+  constructor(private cs: CityState) {
     this.cityState = cs.selectedCity();
   }
 
