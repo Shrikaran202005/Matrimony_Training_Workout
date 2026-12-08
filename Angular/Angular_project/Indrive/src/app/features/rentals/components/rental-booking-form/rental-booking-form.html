@@ -1,0 +1,153 @@
+<section class="container py-5">
+
+    <h2 class="text-center mb-4 text-primary-emphasis fw-bold">
+        Rental Booking Form
+    </h2>
+
+    <form [formGroup]="rentalBookingForm" (ngSubmit)="submitRental()">
+
+        <div class="card shadow-sm bg-primary-subtle border-primary-subtle rounded-4">
+            <div class="card-body p-4">
+
+                <!-- Customer Name -->
+                <div class="mb-3">
+                    <label class="form-label">Customer Name</label>
+
+                    <input type="text" class="form-control" formControlName="customerName" />
+
+                    @if (
+                    rentalBookingForm.get('customerName')?.invalid &&
+                    rentalBookingForm.get('customerName')?.touched
+                    ) {
+                    <div class="text-danger mt-1">
+
+                        @if (rentalBookingForm.get('customerName')?.errors?.['required']) {
+                        Name is required
+                        }
+
+                        @if (rentalBookingForm.get('customerName')?.errors?.['minlength']) {
+                        Minimum 3 characters required
+                        }
+
+                    </div>
+                    }
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+
+                    <input type="text" class="form-control" formControlName="mobileNumber" />
+
+                    @if (
+                    rentalBookingForm.get('mobileNumber')?.invalid &&
+                    rentalBookingForm.get('mobileNumber')?.touched
+                    ) {
+                    <div class="text-danger mt-1">
+
+                        @if (rentalBookingForm.get('mobileNumber')?.errors?.['required']) {
+                        Mobile Number is required
+                        }
+
+                        @if (rentalBookingForm.get('mobileNumber')?.errors?.['pattern']) {
+                        Enter a valid 10 digit number
+                        }
+
+                    </div>
+                    }
+                </div>
+
+                <!-- Vehicle Type -->
+                <div class="mb-3">
+                    <label class="form-label">Vehicle Type</label>
+
+                    <select class="form-select" formControlName="vehicleType">
+                        <option value="">Select Vehicle</option>
+                        <option>Bike</option>
+                        <option>Scooter</option>
+                        <option>Car</option>
+                        <option>Mini Truck</option>
+                    </select>
+                </div>
+
+                <!-- Pickup Date -->
+                <div class="mb-3">
+                    <label class="form-label">Pickup Date</label>
+
+                    <input type="date" class="form-control" formControlName="pickupDate" />
+                </div>
+
+                <!-- Return Date -->
+                <div class="mb-3">
+                    <label class="form-label">Return Date</label>
+
+                    <input type="date" class="form-control" formControlName="returnDate" />
+                </div>
+
+                <!-- Custom Date Validation -->
+                @if (rentalBookingForm.hasError('invalidRentalDate')) {
+                <div class="text-danger mt-2 mb-3">
+                    Return Date must be after Pickup Date
+                </div>
+                }
+
+                <!-- Rental City -->
+                <div class="mb-3">
+                    <label class="form-label">Rental City</label>
+
+                    <select class="form-select" formControlName="rentalCity">
+                        <option value="">Select City</option>
+                        <option>Chennai</option>
+                        <option>Bangalore</option>
+                        <option>Hyderabad</option>
+                        <option>Mumbai</option>
+                    </select>
+                </div>
+
+                <!-- Government ID Proof -->
+                <div class="mb-3">
+                    <label class="form-label">Government ID Proof</label>
+
+                    <select class="form-select" formControlName="governmentId">
+                        <option value="">Select ID Proof</option>
+                        <option>Aadhaar Card</option>
+                        <option>Driving License</option>
+                        <option>Voter ID</option>
+                        <option>Passport</option>
+                        <option>PAN Card</option>
+                    </select>
+                </div>
+
+                <!-- Document Upload -->
+                <div class="mb-3">
+                    <label class="form-label">Upload Government ID Proof</label>
+
+                    <input type="file" class="form-control" (change)="onFileSelected($event)" />
+                </div>
+
+                <!-- Purpose -->
+                <div class="mb-3">
+                    <label class="form-label">Purpose</label>
+
+                    <textarea rows="4" class="form-control" formControlName="purpose">
+                    </textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" [disabled]="rentalBookingForm.invalid">
+                    Book Rental
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+    <!-- Success Message -->
+    @if (isSubmitted && rentalBookingForm.valid) {
+    <div class="alert alert-success mt-4">
+        Rental Request Submitted Successfully
+    </div>
+    }
+
+</section>

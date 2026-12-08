@@ -6,6 +6,7 @@ import { RideHistoryDetailsPage } from './features/rides/pages/ride-history-deta
 import { DriverApiDemo } from './features/drivers/components/driver-api-demo/driver-api-demo';
 import { cityAccessGuard } from './core/guards/city-access-guard';
 import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
+import { RentalBookingForm } from './features/rentals/components/rental-booking-form/rental-booking-form';
 // import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
 // import { ServiceDashboard } from './features/dashboard/components/service-dashboard/service-dashboard';
 
@@ -84,7 +85,11 @@ export const routes: Routes = [
         (m) => m.NearbyDriverCounter,
       ),
   },
-
+ {
+    path: 'rental-booking',
+    component: RentalBookingForm,
+  },
+  
 
 ];
 
