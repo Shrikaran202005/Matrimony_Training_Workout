@@ -104,3 +104,20 @@
 
     }
 </section>
+
+<div class="text-center mb-4">
+    <h3 >For shared signal variable</h3>
+    <h3>
+        Selected City:
+        {{ cityState.selectedCity() }}
+    </h3>
+    <button class="btn btn-primary me-2" (click)="changeToChennai()">
+        Chennai
+    </button>
+    <button class="btn btn-success me-2" (click)="changeToBangalore()">
+        Bangalore
+    </button>
+    <button class="btn btn-warning" (click)="changeToHyderabad()">
+        Hyderabad
+    </button>
+</div>

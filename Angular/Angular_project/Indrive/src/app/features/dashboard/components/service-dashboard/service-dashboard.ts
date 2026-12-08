@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { SurgeHighlight } from '../../../shared/directives/surge-highlight';
 import { RideAnalytics } from '../ride-analytics/ride-analytics';
+import { CityState } from '../../../../shared/services/city-state';
 @Component({
   selector: 'app-service-dashboard',
   imports: [SurgeHighlight, RideAnalytics],
@@ -9,6 +10,24 @@ import { RideAnalytics } from '../ride-analytics/ride-analytics';
 })
 export class ServiceDashboard {
    showAnalytics = false; //use only for template-level lazy loading
+
+   constructor(public cityState: CityState) {}
+
+
+  changeToChennai() {
+    this.cityState.updateCity('Chennai');
+  }
+
+
+  changeToBangalore() {
+    this.cityState.updateCity('Bangalore');
+  }
+
+
+  changeToHyderabad() {
+    this.cityState.updateCity('Hyderabad');
+  }
+
 
    services = [
     {

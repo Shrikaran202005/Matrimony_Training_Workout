@@ -32,7 +32,7 @@ It depends on nearbyDrivers.
 
       this.nearbyDrivers.set(randomDrivers);
       //  this.nearbyDrivers = randomDrivers;
-      console.log('construtor', this.nearbyDrivers);
+      console.log('construtor', this.nearbyDrivers());
     }, 2000);
 
 

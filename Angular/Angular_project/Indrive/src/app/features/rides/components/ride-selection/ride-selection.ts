@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RideOptionCard } from '../ride-option-card/ride-option-card';
+import { CityState } from '../../../../shared/services/city-state';
 
 @Component({
   selector: 'app-ride-selection',
@@ -9,6 +10,10 @@ import { RideOptionCard } from '../ride-option-card/ride-option-card';
 })
 export class RideSelection {
   userSelectedRide = '';
+  cityState: string = ''; //shared signal variable
+ constructor(private cs: CityState) {
+    this.cityState = cs.selectedCity();
+  }
 
 
   rideOptions = [

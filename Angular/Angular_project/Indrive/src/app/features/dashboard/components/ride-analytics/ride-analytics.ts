@@ -8,6 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './ride-analytics.css',
 })
 export class RideAnalytics {
+ 
    ngOnInit() {
     console.log(' RideAnalytics chunk just loaded from network!');
   }
