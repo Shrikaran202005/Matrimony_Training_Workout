@@ -1,0 +1,48 @@
+<section class="container py-5">
+
+
+    <h2 class="mb-4">
+
+
+        Hire Local Services
+
+
+    </h2>
+
+
+    <select class="form-select mb-4" #serviceDropdown (change)="updateService(serviceDropdown.value)">
+
+
+        <option value="">
+            Select Service
+        </option>
+
+
+        <option>
+            Electrician
+        </option>
+
+
+        <option>
+            Plumber
+        </option>
+
+
+        <option>
+            Cleaner
+        </option>
+
+
+        <option>
+            Painter
+        </option>
+
+
+    </select>
+
+
+    <app-service-estimate-card [serviceType]="selectedService">
+    </app-service-estimate-card>
+
+
+</section>

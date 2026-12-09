@@ -8,6 +8,7 @@ import { cityAccessGuard } from './core/guards/city-access-guard';
 import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
 import { RentalBookingForm } from './features/rentals/components/rental-booking-form/rental-booking-form';
 import { RentalLocationSelector } from './features/rentals/components/rental-location-selector/rental-location-selector';
+import { ServiceSelector } from './features/services/components/service-selector/service-selector';
 // import { NearbyDrivers } from './features/rides/components/nearby-drivers/nearby-drivers';
 // import { ServiceDashboard } from './features/dashboard/components/service-dashboard/service-dashboard';
 
@@ -94,6 +95,11 @@ export const routes: Routes = [
     path: 'rental-location-selector',
     component: RentalLocationSelector,
   },
+   {
+    path: 'service-selector',
+    component: ServiceSelector,
+  },
+  
   
 
 ];
