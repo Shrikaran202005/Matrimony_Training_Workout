@@ -1,0 +1,156 @@
+<section class="container py-5">
+
+
+    <h2 class="text-center mb-4">
+
+
+        Rental Location Selection
+
+
+    </h2>
+
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-body">
+
+
+            <!-- State -->
+
+
+            <div class="mb-3">
+
+
+                <label class="form-label">
+
+
+                    Select State
+
+
+                </label>
+
+
+                <select class="form-select" #stateDropdown (change)="updateState(stateDropdown.value)">
+
+
+                    <option value="">
+
+
+                        Select State
+
+
+                    </option>
+
+
+                    <option>
+
+
+                        Tamil Nadu
+
+
+                    </option>
+
+
+                    <option>
+
+
+                        Karnataka
+
+
+                    </option>
+
+
+                    <option>
+
+
+                        Kerala
+
+
+                    </option>
+
+
+                </select>
+
+
+            </div>
+
+
+            <!-- City -->
+
+
+            <div class="mb-3">
+
+
+                <label class="form-label">
+
+
+                    Select City
+
+
+                </label>
+
+
+                <select class="form-select" #cityDropdown (change)="updateCity(cityDropdown.value)">
+
+
+                    <option value="">
+
+
+                        Select City
+
+
+                    </option>
+
+
+                    @for(city of cities(); track city) {
+
+
+                    <option>
+
+
+                        {{ city }}
+
+
+                    </option>
+
+
+                    }
+
+
+                </select>
+
+
+            </div>
+
+
+            <hr>
+
+
+            <h5>
+
+
+                Selected State:
+                {{ selectedState() }}
+
+
+            </h5>
+
+
+            <h5>
+
+
+                Selected City:
+                {{ selectedCity() }}
+
+
+            </h5>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
