@@ -1,0 +1,19 @@
+<h2>Rental Fare Calculator</h2>
+
+
+<p>
+    3 Days Fare:
+    {{ calculateFare(3) }}
+</p>
+
+
+<p>
+    5 Days Fare:
+    {{ calculateFare(5) }}
+</p>
+
+
+Rental-fare cal.ts
+calculateFare(rentalDays: number): number {
+return rentalDays * 600;
+}
