@@ -1,0 +1,22 @@
+<h2>City Service Dashboard</h2>
+
+
+<h3>
+    Total Requests:
+    {{ totalRequests$ | async }}
+</h3>
+
+
+<button (click)="requestWater()">
+    Request Water
+</button>
+
+
+<button (click)="requestElectricity()">
+    Request Electricity
+</button>
+
+
+<button (click)="requestGarbage()">
+    Request Garbage
+</button>
