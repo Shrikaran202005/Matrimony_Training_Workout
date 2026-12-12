@@ -22,3 +22,23 @@ describe('RentalFareCalculator', () => {
 
   
 });
+describe('Rental calcualtor test', () => {
+  const component = new RentalFareCalculator();
+
+
+  it('should calculate fare for 1 day', () => {
+    expect(component.calculateFare(1)).toBe(600);
+  });
+
+
+  it('should calculate fare for 3 days', () => {
+    expect(component.calculateFare(3)).toBe(1800);
+  });
+
+
+  it('should calculate fare for 5 days', () => {
+    expect(component.calculateFare(5)).toBe(3000);
+  });
+});
+
+

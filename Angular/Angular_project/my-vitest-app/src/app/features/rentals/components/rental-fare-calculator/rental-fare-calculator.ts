@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   templateUrl: './rental-fare-calculator.html',
   styleUrl: './rental-fare-calculator.css',
 })
-export class RentalFareCalculator {}
+export class RentalFareCalculator {
+  calculateFare(days: number): number {
+    return days * 600;
+  }
+}
