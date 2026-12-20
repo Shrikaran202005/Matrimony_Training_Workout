@@ -45,22 +45,19 @@ function formatRideDetails() {
   };
 
 
-  console.log(
-    util.inspect(ride, {
-      colors: false,
-      depth: 0,
-      // depth: null, //depth: null tells Node.js, "Don't hide nested objects. Show me the complete object structure."
-    }),
-  );
+     return util.inspect(ride, {
+        colors: false,
+        depth: 0,
+    });
 }
-// module.exports = {
-//   getRideDetails,
-//   getRideId,
-//   formatRideDetails
-// };
+module.exports = {
+  getRideDetails,
+  getRideId,
+  formatRideDetails
+};
 // console.log(getRideId("http://localhost:3000/track?rideId=101"))
 // formatRideDetails();
 
 
 // console.log(getRideDetails())
-console.log(getRideId("http://localhost:3000/track?rideId=101"));
+// console.log(getRideId("http://localhost:3000/track?rideId=101"));
