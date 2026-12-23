@@ -52,7 +52,7 @@ app.get("/api/students", (req: Request, res: Response) => {
 // :id is the route param
 // GET - Get student by ID
 //localhost:3000/api/students/2
-http: app.get("/api/students/:id", (req: Request, res: Response) => {
+app.get("/api/students/:id", (req: Request, res: Response) => {
   const sid = Number(req.params.id);
 
 
@@ -70,74 +70,75 @@ http: app.get("/api/students/:id", (req: Request, res: Response) => {
 
 
 // // POST - Add a new student
-// app.post("/api/students", (req: Request, res: Response) => {
-//   const newStudent: Student = {
-//     id: students.length + 1,
-//     name: req.body.name,
-//     course: req.body.course,
-//     email: req.body.email,
-//   };
+app.post("/api/students", (req: Request, res: Response) => {
+  const newStudent: Student = {
+    id: students.length + 1,
+    name: req.body.name,
+    course: req.body.course,
+    email: req.body.email,
+  };
 
 
-//   students.push(newStudent);
+  students.push(newStudent);
 
 
-//   res.status(201).json({
-//     message: "Student added successfully",
-//     student: newStudent,
-//   });
-// });
+  res.status(201).json({
+    message: "Student added successfully",
+    student: newStudent,
+  });
+});
 
 
 // // PUT - Update student
-// app.put("/api/students/:id", (req: Request, res: Response) => {
-//   const id = Number(req.params.id);
+app.put("/api/students/:id", (req: Request, res: Response) => {
+  const id = Number(req.params.id);
 
 
-//   const student = students.find((s) => s.id === id);
+  const student = students.find((s) => s.id === id);
 
 
-//   if (!student) {
-//     return res.status(404).json({
-//       message: "Student not found",
-//     });
-//   }
+  if (!student) {
+    return res.status(404).json({
+      message: "Student not found",
+    });
+  }
 
 
-//   student.name = req.body.name;
-//   student.course = req.body.course;
-//   student.email = req.body.email;
+  student.name = req.body?.name? req.body.name : student.name;
+  student.course = req.body?.course? req.body.course : student.course;
+  student.email = req.body?.email? req.body.email : student.email;
 
 
-//   res.json({
-//     message: "Student updated successfully",
-//     student,
-//   });
-// });
+  res.json({
+    message: "Student updated successfully",
+    student,
+  });
+});
 
 
 // // DELETE - Delete student
-// app.delete("/api/students/:id", (req: Request, res: Response) => {
-//   const id = Number(req.params.id);
+app.delete("/api/students/:id", (req: Request, res: Response) => {
+  const id = Number(req.params.id);
 
 
-//   const index = students.findIndex((s) => s.id === id);
+  const index = students.findIndex((s) => s.id === id);
 
 
-//   if (index === -1) {
-//     return res.status(404).json({
-//       message: "Student not found",
-//     });
-//   }
+  if (index === -1) {
+    return res.status(404).json({
+      message: "Student not found",
+    });
+  }
 
 
-//   students.splice(index, 1);
+  students.splice(index, 1);
 
 
-//   res.json({
-//     message: "Student deleted successfully",
-//   });
-// });
+  res.json({
+    message: "Student deleted successfully",
+    studentid: id,
+  });
+});
 
 
 // Default route
