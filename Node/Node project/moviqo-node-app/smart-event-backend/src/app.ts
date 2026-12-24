@@ -30,7 +30,7 @@ app.use("/api/drivers", driverRoutes);//for http methods
 // app.use("/api/banner", bannerRoutes);
 app.use(
   "/api/banner",
-  express.static(path.join(__dirname, "../public/banners")),
+  express.static(path.join(__dirname, "../public")),
 );
 
 

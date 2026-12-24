@@ -1,0 +1,1 @@
+Using static file,in node 
