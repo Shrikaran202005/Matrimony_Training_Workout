@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  },
+  
+  "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "debug": "node --inspect-brk --import tsx src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js"
+  
+}
+}
