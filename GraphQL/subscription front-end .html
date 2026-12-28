@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GraphQL Subscription Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .connected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .waiting {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        #equipment-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        #equipment-list li {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .equipment-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .equipment-detail {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            background: #007bff;
+            color: white;
+            margin-top: 5px;
+        }
+
+        #add-form {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        #add-form input {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        #add-form button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #add-form button:hover {
+            background: #0056b3;
+        }
+
+        #log {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 13px;
+            height: 150px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <h1>🚀 GraphQL Real-Time Subscription</h1>
+
+
+    <div id="status" class="waiting">⏳ Connecting...</div>
+
+
+    <div id="add-form">
+        <h3>Add New Equipment (open this in Tab 1)</h3>
+        <input id="name" type="text" placeholder="Equipment Name" value="Excavator" />
+        <input id="category" type="text" placeholder="Category" value="Heavy Machinery" />
+        <input id="cost" type="number" placeholder="Daily Cost" value="500" />
+        <input id="status_val" type="text" placeholder="Status" value="available" />
+        <button onclick="addEquipment()">➕ Add Equipment</button>
+    </div>
+
+
+    <h3>📡 Live Equipment Feed (open this in Tab 2 — updates automatically)</h3>
+    <ul id="equipment-list"></ul>
+
+
+    <div id="log"></div>
+
+
+    <script>
+        const WS_URL = "ws://localhost:3000/graphql";
+        const HTTP_URL = "http://localhost:3000/graphql";
+
+
+        let ws;
+
+
+        function log(msg) {
+            const logEl = document.getElementById("log");
+            const time = new Date().toLocaleTimeString();
+            logEl.innerHTML += `[${time}] ${msg}\n`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+
+        function setStatus(msg, cls) {
+            const el = document.getElementById("status");
+            el.textContent = msg;
+            el.className = cls;
+        }
+
+
+        function connect() {
+            ws = new WebSocket(WS_URL, "graphql-transport-ws");
+
+
+            ws.onopen = () => {
+                log("WebSocket connected");
+                ws.send(JSON.stringify({ type: "connection_init", payload: {} }));
+            };
+
+
+            ws.onmessage = (event) => {
+                const msg = JSON.parse(event.data);
+                log("Received: " + JSON.stringify(msg));
+
+
+                if (msg.type === "connection_ack") {
+                    setStatus("✅ Connected — Listening for new equipment...", "connected");
+                    // Subscribe
+                    ws.send(JSON.stringify({
+                        id: "1",
+                        type: "subscribe",
+                        payload: {
+                            query: `subscription {
+              equipmentAdded {
+                equipment_id
+                equipment_name
+                category
+                daily_rental_cost
+                availability_status
+              }
+            }`
+                        }
+                    }));
+                    log("Subscribed to equipmentAdded");
+                }
+
+
+                if (msg.type === "next" && msg.payload?.data?.equipmentAdded) {
+                    addToList(msg.payload.data.equipmentAdded);
+                }
+            };
+
+
+            ws.onclose = (event) => {
+                setStatus("❌ Disconnected — Reconnecting...", "disconnected");
+                log(`Disconnected (code: ${event.code})`);
+                setTimeout(connect, 3000); // auto reconnect
+            };
+
+
+            ws.onerror = (err) => {
+                log("Error: " + JSON.stringify(err));
+            };
+        }
+
+
+        function addToList(equipment) {
+            const list = document.getElementById("equipment-list");
+            const li = document.createElement("li");
+            li.innerHTML = `
+      <div class="equipment-name">🔧 ${equipment.equipment_name}</div>
+      <div class="equipment-detail">📁 Category: ${equipment.category}</div>
+      <div class="equipment-detail">💰 Daily Cost: $${equipment.daily_rental_cost}</div>
+      <div class="badge">${equipment.availability_status}</div>
+    `;
+            list.prepend(li);
+            log(`New equipment added: ${equipment.equipment_name}`);
+        }
+
+
+        async function addEquipment() {
+            const name = document.getElementById("name").value;
+            const category = document.getElementById("category").value;
+            const cost = parseFloat(document.getElementById("cost").value);
+            const status = document.getElementById("status_val").value;
+
+
+            const response = await fetch(HTTP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    query: `mutation {
+          addEquipment(
+            equipment_name: "${name}"
+            category: "${category}"
+            daily_rental_cost: ${cost}
+            availability_status: "${status}"
+          ) {
+            success
+            message
+          }
+        }`
+                })
+            });
+
+
+            const data = await response.json();
+            log("Mutation result: " + JSON.stringify(data.data.addEquipment));
+        }
+
+
+        // Start connection
+        connect();
+    </script>
+</body>
+
+</html>

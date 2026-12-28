@@ -1,0 +1,57 @@
+<div class="container">
+
+
+    <h2>Equipment List (GraphQL + Signals)</h2>
+
+
+    <table class="table table-bordered">
+
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Cost</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+
+
+            @for(item of equipmentList(); track item?.equipment_id){
+
+
+            <tr>
+
+
+                <td>{{ item.equipment_id }}</td>
+
+
+                <td>{{ item.equipment_name }}</td>
+
+
+                <td>{{ item.category }}</td>
+
+
+                <td>{{ item.daily_rental_cost }}</td>
+
+
+                <td>{{ item.availability_status }}</td>
+
+
+            </tr>
+
+
+            }
+
+
+        </tbody>
+
+
+    </table>
+
+
+</div>
