@@ -1,0 +1,33 @@
+**Name:** Priya
+
+### 2026-12-28
+
+**Yesterday:**
+- Completed the login page UI.
+- Fixed CSS issues on mobile devices.
+- Reviewed Ravi's PR for the Search API (PROJ-198).
+
+**Today:**
+- Start working on the payment timeout bug (PROJ-212).
+- Meet with the QA team to discuss test cases.
+
+**Blockers:**
+- None.
+
+---
+
+### 2026-12-29
+
+**Yesterday:**
+- Fixed the payment timeout bug (PROJ-212), which took longer than expected.
+- Helped Anil debug the database connection issue in the staging environment.
+- Attended the sprint planning meeting.
+
+**Today:**
+- Start working on the refund flow (PROJ-220).
+- Write unit tests for the payment module.
+- Sync with the design team on the new checkout screens.
+
+**Blockers:**
+- Waiting for API keys from the DevOps team for the refund gateway.
+- Need the API keys by Thursday to proceed with the refund integration.

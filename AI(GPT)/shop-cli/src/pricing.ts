@@ -30,7 +30,7 @@ export function calculateOrder(
     }
 
     const gross = product.price * line.quantity;
-    const bulkDiscount = line.quantity > BULK_THRESHOLD ? gross * BULK_DISCOUNT : 0;
+    const bulkDiscount = line.quantity >= BULK_THRESHOLD ? gross * BULK_DISCOUNT : 0;
     const afterBulk = gross - bulkDiscount;
     const memberDiscount = customer === "member" ? afterBulk * MEMBER_DISCOUNT : 0;
 
