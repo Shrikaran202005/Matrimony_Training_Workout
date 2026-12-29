@@ -1,0 +1,66 @@
+[
+  {
+    "id": "P001",
+    "name": "Notebook A5",
+    "category": "stationery",
+    "price": 49.5,
+    "stock": 120,
+    "reorderLevel": 30
+  },
+  {
+    "id": "P002",
+    "name": "Ball Pen (Blue)",
+    "category": "stationery",
+    "price": 10,
+    "stock": 25,
+    "reorderLevel": 25
+  },
+  {
+    "id": "P003",
+    "name": "USB Cable 1m",
+    "category": "electronics",
+    "price": 199,
+    "stock": 40,
+    "reorderLevel": 10
+  },
+  {
+    "id": "P004",
+    "name": "Wireless Mouse",
+    "category": "electronics",
+    "price": 599,
+    "stock": 8,
+    "reorderLevel": 10
+  },
+  {
+    "id": "P005",
+    "name": "Water Bottle 1L",
+    "category": "home",
+    "price": 250,
+    "stock": 60,
+    "reorderLevel": 15
+  },
+  {
+    "id": "P006",
+    "name": "Desk Lamp",
+    "category": "home",
+    "price": 899,
+    "stock": 5,
+    "reorderLevel": 5
+  },
+  {
+    "id": "P007",
+    "name": "Highlighter Set",
+    "category": "stationery",
+    "price": 120,
+    "stock": 70,
+    "reorderLevel": 20
+  },
+  {
+    "id": "P008",
+    "name": "Phone Stand",
+    "category": "electronics",
+    "price": 349,
+    "stock": 3,
+    "reorderLevel": 8
+  }
+]

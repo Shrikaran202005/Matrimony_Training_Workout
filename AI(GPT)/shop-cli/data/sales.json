@@ -1,0 +1,8 @@
+[
+  { "orderId": "O-1001", "date": "2026-11-02", "customer": "regular", "items": [ { "productId": "P001", "name": "Notebook A5", "category": "stationery", "qty": 4, "unitPrice": 49.5 }, { "productId": "P003", "name": "USB Cable 1m", "category": "electronics", "qty": 1, "unitPrice": 199 } ], "total": 397 },
+  { "orderId": "O-1002", "date": "2026-11-03", "customer": "member", "items": [ { "productId": "P004", "name": "Wireless Mouse", "category": "electronics", "qty": 2, "unitPrice": 599 } ], "total": 1138.1 },
+  { "orderId": "O-1003", "date": "2026-11-05", "customer": "regular", "items": [ { "productId": "P005", "name": "Water Bottle 1L", "category": "home", "qty": 3, "unitPrice": 250 }, { "productId": "P007", "name": "Highlighter Set", "category": "stationery", "qty": 2, "unitPrice": 120 } ], "total": 990 },
+  { "orderId": "O-1004", "date": "2026-11-09", "customer": "member", "items": [ { "productId": "P006", "name": "Desk Lamp", "category": "home", "qty": 1, "unitPrice": 899 }, { "productId": "P001", "name": "Notebook A5", "category": "stationery", "qty": 12, "unitPrice": 49.5 } ], "total": 1403.7 },
+  { "orderId": "O-1005", "date": "2026-11-12", "customer": "regular", "items": [ { "productId": "P003", "name": "USB Cable 1m", "category": "electronics", "qty": 5, "unitPrice": 199 } ], "total": 995 },
+  { "orderId": "O-1006", "date": "2026-11-15", "customer": "member", "items": [ { "productId": "P008", "name": "Phone Stand", "category": "electronics", "qty": 2, "unitPrice": 349 }, { "productId": "P005", "name": "Water Bottle 1L", "category": "home", "qty": 1, "unitPrice": 250 } ], "total": 900 }
+]
