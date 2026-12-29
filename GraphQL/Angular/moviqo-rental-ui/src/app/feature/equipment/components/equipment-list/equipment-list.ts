@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -7,7 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 
-import { EquipmentService } from '../../services/equipment.service';
+import { EquipmentGraphqlService } from '../../../../graphql/equipment.service';
 
 @Component({
   selector: 'app-equipment-list',
@@ -24,11 +24,19 @@ import { EquipmentService } from '../../services/equipment.service';
   styleUrl: './equipment-list.css',
 })
 export class EquipmentList implements OnInit {
-  private equipmentService = inject(EquipmentService);
+  private equipmentGraphqlService = inject(EquipmentGraphqlService);
 
-  equipmentList = this.equipmentService.equipmentList;
+  equipmentList = signal<any[]>([]);
 
   ngOnInit(): void {
-    this.equipmentService.loadEquipment();
-  }
+  console.log('EquipmentList ngOnInit fired');
+  this.equipmentGraphqlService.getAllEquipment().subscribe({
+    next: (res: any) => {
+      console.log('GraphQL response:', res);
+      if (!res?.data?.getAllEquipment) return;
+      this.equipmentList.set(res.data.getAllEquipment);
+    },
+    error: (err) => console.error('GraphQL Error:', err),
+  });
+} 
 }

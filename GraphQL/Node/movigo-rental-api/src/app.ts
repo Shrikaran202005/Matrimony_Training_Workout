@@ -29,7 +29,7 @@ async function startServer() {
 
 
   // REST APIs
-  app.use("/api", equipmentRoutes);
+  // app.use("/api", equipmentRoutes);
 
 
   // Apollo Server

@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-
-
 import { GET_ALL_EQUIPMENT } from './equipment.query';
-
 
 @Injectable({
   providedIn: 'root',
@@ -11,10 +8,10 @@ import { GET_ALL_EQUIPMENT } from './equipment.query';
 export class EquipmentGraphqlService {
   constructor(private apollo: Apollo) {}
 
-
   getAllEquipment() {
-    return this.apollo.watchQuery({
+    return this.apollo.query({
       query: GET_ALL_EQUIPMENT,
-    }).valueChanges;
+      fetchPolicy: 'network-only',
+    });
   }
 }
