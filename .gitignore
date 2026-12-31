@@ -46,3 +46,6 @@ coverage/
 # Dependencies
 node_modules/
 package-lock.json
+
+# Separate nested repository
+/AI/
