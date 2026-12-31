@@ -6,7 +6,6 @@ function RideBooking() {
   const [destination, setDestination] = useState<string>("OMR");
   const [isPremiumRide, setIsPremiumRide] = useState<boolean>(false);
   const [bookingMessage, setBookingMessage] = useState<string>("");
-    console.log("Pickup Location:", pickupLocation);
   const rideType = isPremiumRide ? "Car" : "Bike";
   const estimatedFare = isPremiumRide ? 200 : 120;
 
