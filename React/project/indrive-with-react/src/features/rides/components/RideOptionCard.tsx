@@ -1,3 +1,4 @@
+import SurgeHighlight from "../../services/components/SurgeHighlight";
 import "./RideOptionCard.css";
 
 
@@ -19,14 +20,15 @@ function RideOptionCard({
   onRideSelected,
 }: RideOptionCardProps) {
   return (
-    <div className="ride-card">
-      <img src={image} width="120" alt={rideType} />
-      <h3>{rideType}</h3>
-      <p>Estimated Fare: ₹{fare}</p>
-      <p>Rating: {rating}</p>
-     
+    <SurgeHighlight className="ride-card">
+      <div className="ride-card">
+        <img src={image} width="120" alt={rideType} />
+        <h3>{rideType}</h3>
+        <p>Estimated Fare: ₹{fare}</p>
+        <p>Rating: {rating}</p>
+      </div>
       <button onClick={() => onRideSelected(rideType)}>Select Ride</button>
-    </div>
+    </SurgeHighlight>
   )
 }
 

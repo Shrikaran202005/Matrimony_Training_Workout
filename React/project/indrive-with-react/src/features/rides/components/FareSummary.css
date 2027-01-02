@@ -1,0 +1,41 @@
+.fare-container {
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 24px;
+    /* font-family: system-ui, -apple-system, sans-serif; */
+}
+
+.fare-container h2 {
+    text-align: center;
+    color: #191c22;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 0px;
+}
+
+.fare-card {
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* .fare-card p {
+    margin: 0;
+    padding: 12px 0;
+    color: #334155;
+    font-size: 0.98rem;
+    border-bottom: 1px solid #f1f5f9;
+    line-height: 1.5;
+} */
+
+.fare-card p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-top: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2563eb;
+}

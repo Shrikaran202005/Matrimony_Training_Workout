@@ -1,6 +1,7 @@
 import { useState } from "react";
 import RideOptionCard from "./RideOptionCard";
 import "./RideSelection.css";
+import SurgeHighlight from "../../services/components/SurgeHighlight";
 
 
 interface RideOption {
@@ -34,14 +35,16 @@ function RideSelection() {
       <div className="ride-grid" style={{ border: "2px black solid" }}>
         {/* @for + track  ->  map() + key */}
         {rideOptions.map((ride) => (
-          <RideOptionCard
-            key={ride.type}
-            rideType={ride.type}
-            fare={ride.fare}
-            image={ride.image}
-            rating={ride.rating}
-            onRideSelected={setSelectedRide}
-          />
+          // <SurgeHighlight key={ride.type} className="ride-card">
+            <RideOptionCard
+              key={ride.type}
+              rideType={ride.type}
+              fare={ride.fare}
+              image={ride.image}
+              rating={ride.rating}
+              onRideSelected={setSelectedRide}
+            />
+          // </SurgeHighlight>
         ))}
       </div>
       <>{console.log("the value of selected ride is ", selectedRide)}</>

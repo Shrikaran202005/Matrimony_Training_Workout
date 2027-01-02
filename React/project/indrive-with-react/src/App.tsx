@@ -1,6 +1,7 @@
 import './App.css'
 import Home from './features/home/Home'
-// import NearbyDrivers from './features/rides/components/NearbyDrivers'
+import FareSummary from './features/rides/components/FareSummary'
+import NearbyDrivers from './features/rides/components/NearbyDrivers'
 import RideBooking from './features/rides/components/RideBooking'
 import RideSelection from './features/rides/components/RideSelection'
 
@@ -10,7 +11,8 @@ function App() {
    <Home/>
    <RideBooking/>
    <RideSelection/>
-   {/* <NearbyDrivers/> */}
+   <NearbyDrivers/>
+   <FareSummary/>
    </>
   )
 }
