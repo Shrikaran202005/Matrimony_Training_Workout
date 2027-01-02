@@ -1,7 +1,7 @@
 import { useState } from "react";
 import RideOptionCard from "./RideOptionCard";
 import "./RideSelection.css";
-import SurgeHighlight from "../../services/components/SurgeHighlight";
+// import SurgeHighlight from "../../services/components/SurgeHighlight";
 
 
 interface RideOption {
